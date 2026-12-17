@@ -1,0 +1,25 @@
+[project]
+name = "drug-shipment-delivery"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "DataRunner922", email = "291041539+DataRunner922@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "duckdb>=2.0.1",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pytest>=9.2.0",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+drug-shipment-delivery = "drug_shipment_delivery:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
