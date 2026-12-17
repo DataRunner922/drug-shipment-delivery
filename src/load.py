@@ -15,3 +15,9 @@ data["Delivery Recorded Date"] = pd.to_datetime(data["Delivery Recorded Date"], 
 print(data["Scheduled Delivery Date"].dtypes)
 print(data["Delivered to Client Date"].dtypes)
 print(data["Delivery Recorded Date"].dtypes)
+
+data["freight_usd"] = pd.to_numeric(data["Freight Cost (USD)"], errors="coerce")
+data["weight_kg"] = pd.to_numeric(data["Weight (Kilograms)"], errors="coerce")
+
+print(data["freight_usd"].count())
+print(data["weight_kg"].count())
