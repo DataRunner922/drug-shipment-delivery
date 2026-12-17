@@ -21,3 +21,24 @@ data["weight_kg"] = pd.to_numeric(data["Weight (Kilograms)"], errors="coerce")
 
 print(data["freight_usd"].count())
 print(data["weight_kg"].count())
+
+order_lines = data[["ID", "ASN/DN #", "Item Description", "Line Item Quantity", "Line Item Value"]]
+
+print(order_lines.shape)
+print(order_lines["Line Item Value"].sum())
+
+shipments = data.groupby("ASN/DN #", as_index=False).agg({
+    "Country": "first",
+    "Vendor": "first",
+    "Fulfill Via": "first",
+    "Shipment Mode": "first",
+    "Delivered to Client Date": "first",
+    "Scheduled Delivery Date": "max",
+    "freight_usd": "first",
+    "weight_kg": "first"
+})
+
+print(shipments.shape)
+print(shipments["freight_usd"].count())
+print(shipments["weight_kg"].count())
+
