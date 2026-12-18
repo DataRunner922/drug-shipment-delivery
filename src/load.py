@@ -46,4 +46,10 @@ print(shipments_df["weight_kg"].count())
 con=duckdb.connect("data/shipments.duckdb")
 con.sql("CREATE OR REPLACE TABLE shipments AS SELECT * FROM shipments_df")
 con.sql("CREATE OR REPLACE TABLE order_lines AS SELECT * FROM order_lines_df")
+print(
+con.sql("SELECT COUNT(*) as Shipment_count FROM shipments")
+)
+print(
+    con.sql("SELECT COUNT(*) as order_count FROM order_lines")
+)
 con.close()
