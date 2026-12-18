@@ -1,4 +1,5 @@
 import pandas as pd
+import duckdb
 data = pd.read_csv("data/SCMS_Delivery_History_Dataset.csv")
 print(data.shape)
 
@@ -22,12 +23,12 @@ data["weight_kg"] = pd.to_numeric(data["Weight (Kilograms)"], errors="coerce")
 print(data["freight_usd"].count())
 print(data["weight_kg"].count())
 
-order_lines = data[["ID", "ASN/DN #", "Item Description", "Line Item Quantity", "Line Item Value"]]
+order_lines_df = data[["ID", "ASN/DN #", "Item Description", "Line Item Quantity", "Line Item Value"]]
 
-print(order_lines.shape)
-print(order_lines["Line Item Value"].sum())
+print(order_lines_df.shape)
+print(order_lines_df["Line Item Value"].sum())
 
-shipments = data.groupby("ASN/DN #", as_index=False).agg({
+shipments_df = data.groupby("ASN/DN #", as_index=False).agg({
     "Country": "first",
     "Vendor": "first",
     "Fulfill Via": "first",
@@ -38,7 +39,11 @@ shipments = data.groupby("ASN/DN #", as_index=False).agg({
     "weight_kg": "first"
 })
 
-print(shipments.shape)
-print(shipments["freight_usd"].count())
-print(shipments["weight_kg"].count())
+print(shipments_df.shape)
+print(shipments_df["freight_usd"].count())
+print(shipments_df["weight_kg"].count())
 
+con=duckdb.connect("data/shipments.duckdb")
+con.sql("CREATE OR REPLACE TABLE shipments AS SELECT * FROM shipments_df")
+con.sql("CREATE OR REPLACE TABLE order_lines AS SELECT * FROM order_lines_df")
+con.close()
