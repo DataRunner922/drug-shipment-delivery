@@ -52,4 +52,8 @@ con.sql("SELECT COUNT(*) as Shipment_count FROM shipments")
 print(
     con.sql("SELECT COUNT(*) as order_count FROM order_lines")
 )
+
+print(con.sql("SELECT * FROM shipments LIMIT 30;"))
+print(con.sql("SELECT * FROM order_lines LIMIT 30"))
 con.close()
+
