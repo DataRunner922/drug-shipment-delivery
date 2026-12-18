@@ -19,4 +19,10 @@
     - Billed separately: blank, for the same reason.
     - Notes pointing to another row: blank, so the same bill isn't counted twice.
 
+## Findings
+
+**Question 1: late shipments by year** (`sql/q1_late_by_year.sql`)
+
+Warehouse shipments (From RDC) and direct shipments (Direct Drop) had similar late rates through 2009, and both rose in 2010. Direct shipments were slightly higher in 2010 and 2011, then fell, to 9.4% in 2013 and under 4% in 2014 and 2015. Warehouse shipments stayed much higher, at 26.6% to 37.5% late in 2011 and from 2013 to 2015. 2012 was an exception, when warehouse shipments dropped to 7.9% late.
+
 
